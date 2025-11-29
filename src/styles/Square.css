@@ -1,0 +1,38 @@
+.square {
+  width: 80px;
+  height: 80px;
+  background: #FFFFFF;
+  border: 2px solid #FFE4E1;
+  border-radius: 12px;
+  font-size: 32px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 80px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(255, 182, 193, 0.2);
+  color: #333;
+}
+
+.square:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 182, 193, 0.4);
+  border-color: #FFB6C1;
+}
+
+.square:active {
+  transform: translateY(0);
+}
+
+.square.x-filled {
+  background: linear-gradient(135deg, #FFE4E1 0%, #FFD7D7 100%);
+  color: #FF8FA3;
+  border-color: #FFD7D7;
+}
+
+.square.o-filled {
+  background: linear-gradient(135deg, #FFF8DC 0%, #FFF4E0 100%);
+  color: #D4A574;
+  border-color: #f7e6a9;
+}
+

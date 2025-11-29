@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>React - Jogo da Velha</title>
+  <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #FFF0F5 0%, #FFF8DC 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .board-row {
+      display: flex;
+      gap: 5px;
+    }
+
+    .square {
+      width: 80px;
+      height: 80px;
+      background: #FFFFFF;
+      border: 2px solid #FFE4E1;
+      border-radius: 12px;
+      font-size: 32px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 80px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(255, 182, 193, 0.2);
+      color: #333;
+    }
+
+    .square:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255, 182, 193, 0.4);
+      border-color: #FFB6C1;
+    }
+
+    .square:active {
+      transform: translateY(0);
+    }
+
+    .square:has-text("X") {
+      color: #FFB6C1;
+    }
+
+    
+    .square.x-filled {
+      background: linear-gradient(135deg, #FFE4E1 0%, #FFD7D7 100%);
+      color: #FF8FA3;
+      border-color: #FFD7D7;
+    }
+
+    .square.o-filled {
+      background: linear-gradient(135deg, #FFF8DC 0%, #FFF4E0 100%);
+      color: #D4A574;
+      border-color: #f7e6a9;
+    }
+
+    .status {
+      margin-bottom: 20px;
+      font-weight: 600;
+      font-size: 18px;
+      color: #FF8FA3;
+      text-align: center;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, rgba(255, 240, 245, 0.9) 0%, rgba(255, 228, 225, 0.8) 100%);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(255, 182, 193, 0.3);
+      border: 1px solid rgba(255, 182, 193, 0.3);
+    }
+
+    .game {
+      display: flex;
+      flex-direction: row;
+      gap: 40px;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(255, 182, 193, 0.3);
+    }
+
+    .game-board {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .game-info {
+      margin-left: 0;
+    }
+
+    .game-info ol {
+      list-style: none;
+      padding: 0;
+    }
+
+    .game-info li {
+      margin-bottom: 10px;
+    }
+
+    .game-info-button {
+      background: linear-gradient(135deg, #FFE4E1 0%, #FFD7D7 100%);
+      border: none;
+      border-radius: 8px;
+      padding: 10px 15px;
+      color: #FF8FA3;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 6px rgba(255, 182, 193, 0.3);
+      width: 100%;
+      text-align: left;
+    }
+
+    .game-info-button:hover {
+      transform: translateX(5px);
+      box-shadow: 0 4px 10px rgba(255, 182, 193, 0.5);
+    }
+
+    .start-button {
+      background: linear-gradient(135deg, #FFD7D7 0%, #FFB6C1 50%, #FFD7D7 100%);
+      background-size: 200% 200%;
+      animation: shimmer 3s ease-in-out infinite;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 4px 12px rgba(255, 182, 193, 0.4);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      position: relative;
+      overflow: hidden;
+      color: #FFFFFF;
+    }
+
+    .start-button:hover {
+      transform: translateX(5px) scale(1.02);
+      box-shadow: 0 6px 16px rgba(255, 182, 193, 0.6);
+      animation: shimmer 1.5s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    h1 {
+      text-align: center;
+      color: #FF8FA3;
+      margin-bottom: 30px;
+      font-size: 36px;
+      font-weight: 600;
+      text-shadow: 2px 2px 6px rgba(255, 182, 193, 0.4);
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    function Square({ value, onSquareClick }) {
+      let squareClass = "square";
+      if (value === "X") {
+        squareClass += " x-filled";
+      } else if (value === "O") {
+        squareClass += " o-filled";
+      }
+      
+      return (
+        <button className={squareClass} onClick={onSquareClick}>
+          {value}
+        </button>
+      );
+    }
+
+    function Board({ xIsNext, squares, onPlay }) {
+      function handleClick(i) {
+        if (squares[i] || calculateWinner(squares)) return;
+        const nextSquares = squares.slice();
+        nextSquares[i] = xIsNext ? "X" : "O";
+        onPlay(nextSquares);
+      }
+
+      const winner = calculateWinner(squares);
+      let status;
+      if (winner) {
+        status = "Vencedor: " + winner;
+      } else {
+        status = "Próximo jogador: " + (xIsNext ? "X" : "O");
+      }
+
+      return (
+        <>
+          <div className="status">{status}</div>
+          <div className="board-row">
+            <Square value={squares[0]} onSquareClick={() => handleClick(0)} />
+            <Square value={squares[1]} onSquareClick={() => handleClick(1)} />
+            <Square value={squares[2]} onSquareClick={() => handleClick(2)} />
+          </div>
+          <div className="board-row">
+            <Square value={squares[3]} onSquareClick={() => handleClick(3)} />
+            <Square value={squares[4]} onSquareClick={() => handleClick(4)} />
+            <Square value={squares[5]} onSquareClick={() => handleClick(5)} />
+          </div>
+          <div className="board-row">
+            <Square value={squares[6]} onSquareClick={() => handleClick(6)} />
+            <Square value={squares[7]} onSquareClick={() => handleClick(7)} />
+            <Square value={squares[8]} onSquareClick={() => handleClick(8)} />
+          </div>
+        </>
+      );
+    }
+
+    function Game() {
+      const [history, setHistory] = React.useState([Array(9).fill(null)]);
+      const [currentMove, setCurrentMove] = React.useState(0);
+      const xIsNext = currentMove % 2 === 0;
+      const currentSquares = history[currentMove];
+
+      function handlePlay(nextSquares) {
+        const nextHistory = [...history.slice(0, currentMove + 1), nextSquares];
+        setHistory(nextHistory);
+        setCurrentMove(nextHistory.length - 1);
+      }
+
+      function jumpTo(move) {
+        setCurrentMove(move);
+      }
+
+      const moves = history.map((squares, move) => {
+        let description;
+        if (move > 0) {
+          description = "Ir para jogada #" + move;
+        } else {
+          description = "Ir para o início do jogo";
+        }
+        return (
+          <li key={move}>
+            <button 
+              className={move === 0 ? "game-info-button start-button" : "game-info-button"}
+              onClick={() => jumpTo(move)}
+            >
+              {description}
+            </button>
+          </li>
+        );
+      });
+
+      return (
+        <div>
+          <h1>Jogo da Velha</h1>
+          <div className="game">
+            <div className="game-board">
+              <Board xIsNext={xIsNext} squares={currentSquares} onPlay={handlePlay} />
+            </div>
+            <div className="game-info">
+              <ol>{moves}</ol>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function calculateWinner(squares) {
+      const lines = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6],
+      ];
+      for (let i = 0; i < lines.length; i++) {
+        const [a, b, c] = lines[i];
+        if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
+          return squares[a];
+        }
+      }
+      return null;
+    }
+
+    ReactDOM.render(<Game />, document.getElementById("root"));
+  </script>
+</body>
+</html>
+
