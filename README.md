@@ -18,28 +18,6 @@ Criar um jogo interativo de Jogo da Velha usando React, aplicando os principais 
 - Node.js instalado (versão 14 ou superior)
 - npm ou yarn
 
-### Instalação
-
-1. Instale as dependências:
-
-```bash
-npm install
-```
-
-2. Inicie o servidor de desenvolvimento:
-
-```bash
-npm start
-```
-
-3. O jogo abrirá automaticamente no navegador em `http://localhost:3000`
-
-### Outros Comandos
-
-- `npm run build` - Cria uma versão otimizada para produção
-- `npm test` - Executa os testes
-- `npm run eject` - Remove a abstração do Create React App (irreversível)
-
 ## Resultado Esperado
 
 - O tabuleiro exibe 9 quadrados
