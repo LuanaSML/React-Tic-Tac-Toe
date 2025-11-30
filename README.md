@@ -5,25 +5,29 @@ Um jogo interativo de Jogo da Velha desenvolvido com React.
 ## Objetivo
 
 Criar um jogo interativo de Jogo da Velha usando React, aplicando os principais conceitos:
+
 - Componentes funcionais
 - Props
 - Estado (useState)
-- "Lifting State Up" 
+- "Lifting State Up"
 
 ## Como Executar
 
 ### Pré-requisitos
+
 - Node.js instalado (versão 14 ou superior)
 - npm ou yarn
 
 ### Instalação
 
 1. Instale as dependências:
+
 ```bash
 npm install
 ```
 
 2. Inicie o servidor de desenvolvimento:
+
 ```bash
 npm start
 ```
@@ -36,7 +40,6 @@ npm start
 - `npm test` - Executa os testes
 - `npm run eject` - Remove a abstração do Create React App (irreversível)
 
-
 ## Resultado Esperado
 
 - O tabuleiro exibe 9 quadrados
@@ -47,6 +50,7 @@ npm start
 ## Referência
 
 Este projeto é baseado no tutorial oficial do React:
+
 - [React - Jogo da Velha (Tic Tac Toe)](https://react.dev/learn/tutorial-tic-tac-toe)
 
 ## Estrutura do Projeto
@@ -83,6 +87,4 @@ jogo-da-velha/
 - HTML5
 - CSS3
 
-
 **Desenvolvido como exercício prático de React da faculdade**
-
